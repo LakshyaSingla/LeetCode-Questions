@@ -16,7 +16,6 @@
 class Solution {
     public List<Integer> rightSideView(TreeNode root) {
         List<Integer> ans = new ArrayList<>();
-        if(root == null) return ans;
         func(root, ans, 0);
         return ans;
     }
@@ -27,5 +26,6 @@ class Solution {
         }
         func(root.right, ans, level + 1);
         func(root.left, ans, level + 1);
+
     }
 }
