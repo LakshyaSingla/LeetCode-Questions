@@ -1,20 +1,20 @@
 class Solution {
-   void backtrack(int index, int[] candidates, int n, int target, List<List<Integer>> ans, List<Integer> curr){
+    void func(int[] candidates, int target, List<List<Integer>> ans, List<Integer> combo, int index){
         if(target == 0){
-            ans.add(new ArrayList<>(curr));
+            ans.add(new ArrayList<>(combo));
             return;
         }
-        if(target < 0 || index == n) return;
+        if(target < 0 || index == candidates.length) return;
 
-        curr.add(candidates[index]);
-        backtrack(index, candidates, n, target - candidates[index],ans, curr);
-        curr.remove(curr.size() - 1);
-        backtrack(index + 1, candidates, n, target, ans, curr);
+        combo.add(candidates[index]);
+        func(candidates, target - candidates[index], ans, combo, index);
+        combo.remove(combo.size() - 1);
+        func(candidates, target, ans, combo, index + 1);
     }
     public List<List<Integer>> combinationSum(int[] candidates, int target) {
         List<List<Integer>> ans = new ArrayList<>();
-        List<Integer> curr = new ArrayList<>();
-        backtrack(0, candidates, candidates.length, target, ans, curr);
+        List<Integer> combo = new ArrayList<>();
+        func(candidates, target, ans, combo, 0);
         return ans;
     }
 }
