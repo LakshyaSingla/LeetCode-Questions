@@ -1,27 +1,28 @@
 class Solution {
-    void func(int[] candidates, int target, int index, List<Integer> curr, List<List<Integer>> ans){
+    void backtrack(int index, int[] candidates, int n, int target, List<List<Integer>> ans,List<Integer> curr ){
+
         if(target == 0){
             ans.add(new ArrayList<>(curr));
             return;
         }
-        if(target < 0 || index == candidates.length) return;
+        if(target < 0 || index == n) return ;
 
         curr.add(candidates[index]);
-        func(candidates, target - candidates[index], index + 1, curr, ans);
+        backtrack(index + 1, candidates,n, target - candidates[index], ans, curr);
         curr.remove(curr.size() - 1);
-        for(int i = index + 1; i < candidates.length; i++){
+        for(int i = index + 1; i < n; i++){
             if(candidates[i] != candidates[index]){
-                func(candidates, target, i, curr, ans);
-                break;
+                backtrack(i, candidates, n, target, ans, curr);
+                return;
             }
         }
-        func(candidates, target, candidates.length, curr, ans);
+        
     }
     public List<List<Integer>> combinationSum2(int[] candidates, int target) {
         List<List<Integer>> ans = new ArrayList<>();
         List<Integer> curr = new ArrayList<>();
         Arrays.sort(candidates);
-        func(candidates, target, 0, curr, ans);
+        backtrack(0, candidates, candidates.length, target, ans, curr);
         return ans;
     }
 }
