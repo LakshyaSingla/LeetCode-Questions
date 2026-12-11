@@ -1,5 +1,5 @@
 class Solution {
-    void backtrack(int index, int k, int n, List<List<Integer>> ans,List<Integer> curr){
+    void func(int k, int n, List<List<Integer>> ans, List<Integer> curr, int index){
         if(n == 0 && curr.size() == k){
             ans.add(new ArrayList<>(curr));
             return;
@@ -7,9 +7,9 @@ class Solution {
         if(n < 0 || curr.size() > k) return;
 
         for(int i = index; i <= 9; i++){
-            if(i > n) break;
+            if(i > n ) break;
             curr.add(i);
-            backtrack(i + 1, k , n - i, ans, curr);
+            func(k , n - i, ans, curr, i + 1);
             curr.remove(curr.size() - 1);
         }
     }
@@ -17,7 +17,7 @@ class Solution {
         List<List<Integer>> ans = new ArrayList<>();
         List<Integer> curr = new ArrayList<>();
 
-        backtrack(1, k,n,ans,curr);
+        func(k, n, ans, curr, 1);
         return ans;
     }
 }
