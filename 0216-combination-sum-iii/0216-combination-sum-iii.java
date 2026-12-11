@@ -4,7 +4,7 @@ class Solution {
             ans.add(new ArrayList<>(curr));
             return;
         }
-        if(n < 0 || curr.size() > k) return;
+        if(n < 0 || curr.size() >= k) return;
 
         for(int i = index; i <= 9; i++){
             if(i > n ) break;
