@@ -25,11 +25,11 @@
  }
 class Solution {
     public List<List<Integer>> verticalTraversal(TreeNode root) {
-        List<List<Integer>> ans = new ArrayList<>();
-
-        TreeMap<Integer, TreeMap<Integer, PriorityQueue<Integer>>> mpp = new TreeMap<>();
+        TreeMap<Integer, TreeMap<Integer, PriorityQueue<Integer>>> yMap = new TreeMap<>();
         Queue<Trio> q = new LinkedList<>();
         q.offer(new Trio(root, 0, 0));
+        List<List<Integer>> ans = new ArrayList<>();
+        
 
         while(!q.isEmpty()){
             Trio trio = q.poll();
@@ -37,21 +37,23 @@ class Solution {
             int x = trio.x;
             int y = trio.y;
 
-            if(!mpp.containsKey(x)){
-                mpp.put(x, new TreeMap<>());
+            if(!yMap.containsKey(x)){
+                yMap.put(x, new TreeMap<>());
             }
-            if(!mpp.get(x).containsKey(y)){
-                mpp.get(x).put(y, new PriorityQueue<>());
+            if(!yMap.get(x).containsKey(y)){
+                yMap.get(x).put(y, new PriorityQueue<>());
             }
-            mpp.get(x).get(y).offer(node.val);
+            yMap.get(x).get(y).offer(node.val);
 
             if(node.left != null) q.offer(new Trio(node.left, x - 1, y + 1));
             if(node.right != null) q.offer(new Trio(node.right, x + 1, y + 1));
         }
 
-        for(TreeMap<Integer, PriorityQueue<Integer>> yMap : mpp.values()){
+        for(TreeMap<Integer, PriorityQueue<Integer>> mpp : yMap.values()){
+
             List<Integer> column = new ArrayList<>();
-            for(PriorityQueue<Integer> pq : yMap.values()){
+
+            for(PriorityQueue<Integer> pq : mpp.values()){
                 while(!pq.isEmpty()){
                     column.add(pq.poll());
                 }
