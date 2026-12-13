@@ -1,20 +1,20 @@
 class Solution {
-    void func(int[] candidates, int target, List<List<Integer>> ans, List<Integer> combo, int index){
+    void list(int[] candidates, int target, List<List<Integer>> ans, List<Integer> path, int index){
         if(target == 0){
-            ans.add(new ArrayList<>(combo));
+            ans.add(new ArrayList<>(path));
             return;
         }
         if(target < 0 || index == candidates.length) return;
-
-        combo.add(candidates[index]);
-        func(candidates, target - candidates[index], ans, combo, index);
-        combo.remove(combo.size() - 1);
-        func(candidates, target, ans, combo, index + 1);
+        path.add(candidates[index]);
+        list(candidates, target - candidates[index], ans, path, index);
+        path.remove(path.size() - 1);
+        list(candidates, target, ans, path, index + 1);
     }
     public List<List<Integer>> combinationSum(int[] candidates, int target) {
         List<List<Integer>> ans = new ArrayList<>();
-        List<Integer> combo = new ArrayList<>();
-        func(candidates, target, ans, combo, 0);
+        List<Integer> path = new ArrayList<>();
+
+        list(candidates, target, ans, path, 0);
         return ans;
     }
 }
