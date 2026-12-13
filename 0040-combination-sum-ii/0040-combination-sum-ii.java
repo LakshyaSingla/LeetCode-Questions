@@ -1,28 +1,27 @@
 class Solution {
-    void backtrack(int index, int[] candidates, int n, int target, List<List<Integer>> ans,List<Integer> curr ){
-
+    void isValid(int[] candidates, int target, List<List<Integer>> ans, List<Integer> path, int index){
         if(target == 0){
-            ans.add(new ArrayList<>(curr));
+            ans.add(new ArrayList<>(path));
             return;
         }
-        if(target < 0 || index == n) return ;
+        if(target < 0 || index == candidates.length) return;
 
-        curr.add(candidates[index]);
-        backtrack(index + 1, candidates,n, target - candidates[index], ans, curr);
-        curr.remove(curr.size() - 1);
-        for(int i = index + 1; i < n; i++){
+        path.add(candidates[index]);
+        isValid(candidates, target - candidates[index], ans, path, index + 1);
+        path.remove(path.size() - 1);
+        for(int i = index + 1; i < candidates.length; i++){
             if(candidates[i] != candidates[index]){
-                backtrack(i, candidates, n, target, ans, curr);
+                isValid(candidates, target, ans, path, i);
                 return;
             }
         }
-        
+        isValid(candidates, target, ans, path, candidates.length);
     }
     public List<List<Integer>> combinationSum2(int[] candidates, int target) {
         List<List<Integer>> ans = new ArrayList<>();
-        List<Integer> curr = new ArrayList<>();
+        List<Integer> path = new ArrayList<>();
         Arrays.sort(candidates);
-        backtrack(0, candidates, candidates.length, target, ans, curr);
+        isValid(candidates, target, ans, path, 0);
         return ans;
     }
 }
