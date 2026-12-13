@@ -17,27 +17,30 @@ class Solution {
     public int countNodes(TreeNode root) {
         if(root == null) return 0;
 
-        int left = left(root);
-        int right = right(root);
-        if(left == right) return (1 << left) - 1;
+        int left = countLeft(root);
+        int right = countRight(root);
+
+        if(left == right){
+            return (1 << left) - 1;
+        }
 
         return 1 + countNodes(root.left) + countNodes(root.right);
     }
-    int left(TreeNode root){
-        if(root == null) return 0;
+    int countLeft(TreeNode node){
+        if(node == null) return 0;
         int height = 0;
-        while(root != null){
+        while(node != null){
             height++;
-            root = root.left;
+            node = node.left;
         }
         return height;
     }
-    int right(TreeNode root){
-        if(root == null) return 0;
+    int countRight(TreeNode node){
+        if(node == null) return 0;
         int height = 0;
-        while(root != null){
+        while(node != null){
             height++;
-            root = root.right;
+            node = node.right;
         }
         return height;
     }
