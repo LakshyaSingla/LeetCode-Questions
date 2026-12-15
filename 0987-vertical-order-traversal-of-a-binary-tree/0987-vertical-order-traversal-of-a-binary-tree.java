@@ -16,50 +16,48 @@
  class Trio{
     TreeNode node;
     int x;
-    int y;
-    Trio(TreeNode node, int x, int y){
+    int level;
+    Trio(TreeNode node, int x,int level){
         this.node = node;
         this.x = x;
-        this.y = y;
+        this.level = level;
     }
  }
 class Solution {
     public List<List<Integer>> verticalTraversal(TreeNode root) {
         TreeMap<Integer, TreeMap<Integer, PriorityQueue<Integer>>> yMap = new TreeMap<>();
+
         Queue<Trio> q = new LinkedList<>();
         q.offer(new Trio(root, 0, 0));
-        List<List<Integer>> ans = new ArrayList<>();
-        
-
         while(!q.isEmpty()){
-            Trio trio = q.poll();
-            TreeNode node = trio.node;
-            int x = trio.x;
-            int y = trio.y;
+            int s = q.size();
+            for(int i = 0; i < s; i++){
+                Trio trio = q.poll();
+                TreeNode node = trio.node;
+                int x = trio.x;
+                int level = trio.level;
 
-            if(!yMap.containsKey(x)){
-                yMap.put(x, new TreeMap<>());
-            }
-            if(!yMap.get(x).containsKey(y)){
-                yMap.get(x).put(y, new PriorityQueue<>());
-            }
-            yMap.get(x).get(y).offer(node.val);
+                if(!yMap.containsKey(x)){
+                    yMap.put(x, new TreeMap<>());
+                }
+                if(!yMap.get(x).containsKey(level)){
+                    yMap.get(x).put(level, new PriorityQueue<>());
+                }
+                yMap.get(x).get(level).offer(node.val);
 
-            if(node.left != null) q.offer(new Trio(node.left, x - 1, y + 1));
-            if(node.right != null) q.offer(new Trio(node.right, x + 1, y + 1));
+                if(node.left != null) q.offer(new Trio(node.left, x - 1, level + 1));
+                if(node.right != null) q.offer(new Trio(node.right, x + 1, level + 1));
+            }
         }
-
+List<List<Integer>> ans = new ArrayList<>();
         for(TreeMap<Integer, PriorityQueue<Integer>> mpp : yMap.values()){
-
-            List<Integer> column = new ArrayList<>();
-
+            List<Integer> col = new ArrayList<>();
             for(PriorityQueue<Integer> pq : mpp.values()){
                 while(!pq.isEmpty()){
-                    column.add(pq.poll());
+                    col.add(pq.poll());
                 }
-                
             }
-            ans.add(column);
+            ans.add(col);
         }
         return ans;
     }
