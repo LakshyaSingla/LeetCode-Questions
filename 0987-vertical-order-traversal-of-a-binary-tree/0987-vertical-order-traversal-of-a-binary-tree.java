@@ -13,11 +13,12 @@
  *     }
  * }
  */
+
  class Trio{
     TreeNode node;
     int x;
     int level;
-    Trio(TreeNode node, int x,int level){
+    Trio(TreeNode node, int x, int level){
         this.node = node;
         this.x = x;
         this.level = level;
@@ -30,8 +31,8 @@ class Solution {
         Queue<Trio> q = new LinkedList<>();
         q.offer(new Trio(root, 0, 0));
         while(!q.isEmpty()){
-            int s = q.size();
-            for(int i = 0; i < s; i++){
+            int size = q.size();
+            for(int i = 0; i < size; i++){
                 Trio trio = q.poll();
                 TreeNode node = trio.node;
                 int x = trio.x;
@@ -49,7 +50,8 @@ class Solution {
                 if(node.right != null) q.offer(new Trio(node.right, x + 1, level + 1));
             }
         }
-List<List<Integer>> ans = new ArrayList<>();
+
+        List<List<Integer>> ans = new ArrayList<>();
         for(TreeMap<Integer, PriorityQueue<Integer>> mpp : yMap.values()){
             List<Integer> col = new ArrayList<>();
             for(PriorityQueue<Integer> pq : mpp.values()){
@@ -60,5 +62,6 @@ List<List<Integer>> ans = new ArrayList<>();
             ans.add(col);
         }
         return ans;
+
     }
 }
