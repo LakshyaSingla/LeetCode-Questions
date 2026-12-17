@@ -9,18 +9,18 @@
  */
 class Solution {
     public List<Integer> distanceK(TreeNode root, TreeNode target, int k) {
-        List<Integer> ans = new ArrayList<>();
-        Map<TreeNode, TreeNode> parent = new HashMap<>();
-        markParent(root, target, k, parent);
+        Map<TreeNode, TreeNode> mpp = new HashMap<>();
+        markParents(root, mpp);
 
+        List<Integer> ans = new ArrayList<>();
         Queue<TreeNode> q = new LinkedList<>();
         Set<TreeNode> visited = new HashSet<>();
         q.offer(target);
         visited.add(target);
-        int dist = 0;
+        int count = 0;
         while(!q.isEmpty()){
             int size = q.size();
-            if(dist == k) break;
+            if(count == k) break;
             for(int i = 0; i < size; i++){
                 TreeNode node = q.poll();
                 if(node.left != null && !visited.contains(node.left)){
@@ -31,33 +31,37 @@ class Solution {
                     q.offer(node.right);
                     visited.add(node.right);
                 }
-                TreeNode p = parent.get(node);
-                if(p != null && !visited.contains(p)){
-                    q.offer(p);
-                    visited.add(p);
+                TreeNode parent = mpp.get(node);
+                if(parent != null && !visited.contains(parent)){
+                    q.offer(parent);
+                    visited.add(parent);
                 }
             }
-            dist++;
+            count++;
         }
         while(!q.isEmpty()){
             ans.add(q.poll().val);
         }
         return ans;
-
     }
-    void markParent(TreeNode root, TreeNode target, int k, Map<TreeNode, TreeNode> parent){
-        Queue<TreeNode> q = new LinkedList<>();
+
+    void markParents(TreeNode root, Map<TreeNode, TreeNode> mpp){
         if(root == null) return;
+        Queue<TreeNode> q=  new LinkedList<>();
         q.offer(root);
         while(!q.isEmpty()){
-            TreeNode node = q.poll();
-            if(node.left != null){
-                q.offer(node.left);
-                parent.put(node.left, node);
-            }
-            if(node.right != null){
-                q.offer(node.right);
-                parent.put(node.right, node);
+            int size = q.size();
+
+            for(int i = 0; i < size; i++){
+                TreeNode temp = q.poll();
+                if(temp.left != null){
+                    q.offer(temp.left);
+                    mpp.put(temp.left, temp);
+                }
+                if(temp.right != null){
+                    q.offer(temp.right);
+                    mpp.put(temp.right, temp);
+                }
             }
         }
     }
