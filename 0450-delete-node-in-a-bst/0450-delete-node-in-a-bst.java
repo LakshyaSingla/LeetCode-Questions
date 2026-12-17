@@ -42,12 +42,14 @@ class Solution {
             if(temp.val > key){
                 if(temp.left != null && temp.left.val == key){
                     temp.left = connector(temp.left);
+                    break;
                 }else{
                     temp = temp.left;
                 }
             }else{
                 if(temp.right != null && temp.right.val == key){
                     temp.right = connector(temp.right);
+                    break;
                 }else{
                     temp = temp.right;
                 }
