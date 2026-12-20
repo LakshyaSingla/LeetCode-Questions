@@ -1,27 +1,27 @@
 class Solution {
-    void isValid(int[] candidates, int target, List<List<Integer>> ans, List<Integer> path, int index){
-        if(target == 0){
-            ans.add(new ArrayList<>(path));
+    void func(int[] candidates, int target, List<List<Integer>> ans, List<Integer> curr, int i){
+        if(i == candidates.length && target == 0){
+            ans.add(new ArrayList<>(curr));
             return;
         }
-        if(target < 0 || index == candidates.length) return;
+        if(target < 0 || i == candidates.length) return;
 
-        path.add(candidates[index]);
-        isValid(candidates, target - candidates[index], ans, path, index + 1);
-        path.remove(path.size() - 1);
-        for(int i = index + 1; i < candidates.length; i++){
-            if(candidates[i] != candidates[index]){
-                isValid(candidates, target, ans, path, i);
+        curr.add(candidates[i]);
+        func(candidates, target - candidates[i], ans, curr, i + 1);
+        curr.remove(curr.size() - 1);
+        for(int j = i + 1; j < candidates.length; j++){
+            if(candidates[j] != candidates[i]){
+                func(candidates, target, ans, curr, j);
                 return;
             }
         }
-        isValid(candidates, target, ans, path, candidates.length);
+        func(candidates, target, ans, curr, candidates.length);
     }
     public List<List<Integer>> combinationSum2(int[] candidates, int target) {
         List<List<Integer>> ans = new ArrayList<>();
-        List<Integer> path = new ArrayList<>();
+        List<Integer> curr = new ArrayList<>();
         Arrays.sort(candidates);
-        isValid(candidates, target, ans, path, 0);
+        func(candidates, target, ans, curr, 0);
         return ans;
     }
 }
