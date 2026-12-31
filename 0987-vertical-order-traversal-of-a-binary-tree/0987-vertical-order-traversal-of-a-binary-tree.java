@@ -13,48 +13,48 @@
  *     }
  * }
  */
-
  class Trio{
     TreeNode node;
     int x;
-    int level;
-    Trio(TreeNode node, int x, int level){
+    int y;
+    Trio(TreeNode node,
+    int x,
+    int y){
         this.node = node;
         this.x = x;
-        this.level = level;
+        this.y = y;
     }
  }
 class Solution {
     public List<List<Integer>> verticalTraversal(TreeNode root) {
-        TreeMap<Integer, TreeMap<Integer, PriorityQueue<Integer>>> yMap = new TreeMap<>();
+        List<List<Integer>> ans = new ArrayList<>();
+        if(root == null) return ans;
 
+        TreeMap<Integer, TreeMap<Integer, PriorityQueue<Integer>>> mpp = new TreeMap<>();
         Queue<Trio> q = new LinkedList<>();
         q.offer(new Trio(root, 0, 0));
+
         while(!q.isEmpty()){
-            int size = q.size();
-            for(int i = 0; i < size; i++){
-                Trio trio = q.poll();
-                TreeNode node = trio.node;
-                int x = trio.x;
-                int level = trio.level;
+            Trio trio = q.poll();
+            TreeNode curr = trio.node;
+            int x = trio.x;
+            int y = trio.y;
 
-                if(!yMap.containsKey(x)){
-                    yMap.put(x, new TreeMap<>());
-                }
-                if(!yMap.get(x).containsKey(level)){
-                    yMap.get(x).put(level, new PriorityQueue<>());
-                }
-                yMap.get(x).get(level).offer(node.val);
-
-                if(node.left != null) q.offer(new Trio(node.left, x - 1, level + 1));
-                if(node.right != null) q.offer(new Trio(node.right, x + 1, level + 1));
+            if(!mpp.containsKey(x)){
+                mpp.put(x, new TreeMap<>());
             }
-        }
+            if(!mpp.get(x).containsKey(y)){
+                mpp.get(x).put(y, new PriorityQueue<>());
+            }
+            mpp.get(x).get(y).offer(curr.val);
 
-        List<List<Integer>> ans = new ArrayList<>();
-        for(TreeMap<Integer, PriorityQueue<Integer>> mpp : yMap.values()){
+            if(curr.left != null) q.offer(new Trio(curr.left, x - 1, y + 1));
+            if(curr.right != null) q.offer(new Trio(curr.right, x + 1, y + 1));
+
+        }
+        for(TreeMap<Integer, PriorityQueue<Integer>> yMap : mpp.values()){
             List<Integer> col = new ArrayList<>();
-            for(PriorityQueue<Integer> pq : mpp.values()){
+            for(PriorityQueue<Integer> pq : yMap.values()){
                 while(!pq.isEmpty()){
                     col.add(pq.poll());
                 }
@@ -62,6 +62,5 @@ class Solution {
             ans.add(col);
         }
         return ans;
-
     }
 }
