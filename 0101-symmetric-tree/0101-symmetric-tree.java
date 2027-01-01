@@ -19,10 +19,12 @@ class Solution {
         return func(root.left, root.right);
     }
     boolean func(TreeNode left, TreeNode right){
-        
-        if(left == null || right == null) return left == right;
-        
+        if(left == null || right == null){
+            return left == right;
+        }
+
         if(left.val != right.val) return false;
+
         return func(left.left, right.right) && func(left.right, right.left);
     }
 }
